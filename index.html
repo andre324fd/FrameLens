@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameLens · Capture comparison</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><strong><svg width="37" height="31" viewBox="0 0 37 31" aria-hidden="true"><path stroke="#bdfa72" stroke-width="4" fill="none" d="M0 17H8L13 5L20 26L26 13H37"/></svg>FrameLens</strong><small>● &nbsp; LOCAL ONLY</small></header>
+<section><div><h1>Frame pacing</h1><p>Compare capture A against capture B, frame by frame.</p></div>
+<nav><button id="reset">Load demo</button><button id="save">Export JSON ↓</button></nav></section>
+<div class="files">
+<label><b>A</b><span id="a"></span><input aria-label="Load capture A" type="file" accept=".csv">↑</label>
+<label><b>B</b><span id="b"></span><input aria-label="Load capture B" type="file" accept=".csv">↑</label>
+<select id="target" aria-label="Target FPS"><option>30 FPS</option><option selected>60 FPS</option><option>90 FPS</option><option>120 FPS</option><option>144 FPS</option><option>165 FPS</option><option>240 FPS</option></select>
+</div>
+<p id="error" role="alert"></p>
+<div id="metrics"></div>
+<article>
+<section><h2>Frame time <em>/ ms</em></h2><div class="key"><b>● A</b>　<b>● B</b>　<span id="budget"></span></div></section>
+<canvas aria-label="Frame times by relative frame position, summarized above"></canvas>
+<footer>Relative frame position · peak per bin<span id="counts"></span></footer>
+</article>
+<details><summary>How to load a capture</summary><p>Click A or B to select a plain CSV with a frametime_ms or MsBetweenPresents column. Use decimal points, no quoted fields, up to 8 MiB and 200,000 frames. Choose one process per file. Demo data is synthetic.</p></details>
+</main>
+<script src="analysis.js"></script>
+<script src="app.js"></script>
+</html>
